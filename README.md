@@ -27,6 +27,9 @@ the [tutorial](https://www.vaadinonkotlin.eu/tutorial/) and
 [NoSQL/REST data sources](https://www.vaadinonkotlin.eu/nosql_rest_datasources/) page still describe pre-0.19 idioms
 and are awaiting a rewrite — refer to [vok-example-crud](vok-example-crud) for current patterns.
 
+**Live demo:** [vaadin-on-kotlin.v-herd.app](https://vaadin-on-kotlin.v-herd.app/) runs
+[vok-example-crud](vok-example-crud) from `master`. Its database lives in memory, so every restart empties it.
+
 ## Getting started
 
 1. Install JDK 21 (required by Vaadin 25) and a git client if you don't already have them.
