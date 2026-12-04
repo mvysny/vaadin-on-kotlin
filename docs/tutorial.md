@@ -2867,9 +2867,9 @@ DTO, one exception bridge. A few directions to explore from here:
   each route.
 - **Authentication** — the
   [vok-security-demo](https://github.com/mvysny/vok-security-demo)
-  repo has the pattern for protecting both Vaadin views and REST
-  endpoints with the same credentials store. Worth a read once you
-  outgrow "the LAN is the auth boundary".
+  repo shows username + password login and role-based access to
+  Vaadin views, with the users stored in the database. Worth a read
+  once you outgrow "the LAN is the auth boundary".
 
 ## Where we landed
 
