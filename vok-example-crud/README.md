@@ -14,6 +14,21 @@ The web app will be running at [http://localhost:8080](http://localhost:8080).
 Please see the [Vaadin Boot](https://github.com/mvysny/vaadin-boot#preparing-environment) documentation
 on how you run, develop and package this Vaadin-Boot-based app.
 
+## Running on v-herd.app
+
+[v-herd.app](https://mvysny.github.io/shepherd-traefik/user/) builds and runs this demo straight from
+the repository. Its buildpack calls `./gradlew stage`, which makes a production build into
+`build/install/vok-example-crud/`. The root [Procfile](../Procfile) starts that build on `$PORT`,
+and [system.properties](../system.properties) pins JDK 21. To rehearse it locally:
+
+```bash
+./gradlew clean stage
+env PORT=8080 sh -c 'exec env SERVER_PORT=$PORT MALLOC_ARENA_MAX=2 JAVA_OPTS=-Xmx160m vok-example-crud/build/install/vok-example-crud/bin/vok-example-crud'
+```
+
+Set the project's memory to 400 MB in the v-herd.app admin: 256 MB is not enough for this demo.
+The H2 database lives in memory, so every deploy and every restart starts with an empty table.
+
 ## Behind The Scenes
 
 The application demonstrates the following things:

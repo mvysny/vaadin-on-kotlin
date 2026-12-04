@@ -3,6 +3,12 @@ plugins {
     alias(libs.plugins.vaadin)
 }
 
+// `stage` (the root build's, for v-herd.app) builds for production; `-Pvaadin.productionMode`
+// still overrides this, either way.
+vaadin {
+    productionMode = gradle.startParameter.taskNames.contains("stage")
+}
+
 dependencies {
     implementation(project(":vok-framework-vokdb"))
     implementation(libs.vaadin.core)

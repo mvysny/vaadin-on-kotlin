@@ -3,7 +3,7 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 plugins {
-    kotlin("jvm") version "2.4.21"
+    kotlin("jvm") version "2.5.0"
     `maven-publish`
     signing
     id("io.github.gradle-nexus.publish-plugin") version "2.0.0"
@@ -106,6 +106,14 @@ val verifyDesignTripwires = tasks.register<Exec>("verifyDesignTripwires") {
     onlyIf { !System.getProperty("os.name").startsWith("Windows") }
 }
 tasks.named("check") { dependsOn(verifyDesignTripwires) }
+
+// v-herd.app's Gradle buildpack runs `./gradlew stage`, then the Procfile starts the script this
+// installs. The buildpack only looks for a root-level `stage`; a subproject's would go unseen.
+tasks.register("stage") {
+    description = "Production build of vok-example-crud into its build/install/, for v-herd.app."
+    group = "build"
+    dependsOn(":vok-example-crud:installDist")
+}
 
 nexusPublishing {
     repositories {

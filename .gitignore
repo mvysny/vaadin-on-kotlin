@@ -22,3 +22,4 @@ bin
 .project
 vok-example-crud/src/main/bundles/prod.bundle
 .kotlin
+.playwright-mcp/

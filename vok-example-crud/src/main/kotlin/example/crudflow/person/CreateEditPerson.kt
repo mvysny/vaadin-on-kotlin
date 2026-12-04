@@ -76,5 +76,4 @@ class PersonForm : FormLayout() {
     }
 }
 
-@VaadinDsl
 fun (@VaadinDsl HasComponents).personForm(block: (@VaadinDsl PersonForm).()->Unit = {}) = init(PersonForm(), block)

@@ -62,6 +62,7 @@ Every fact lives in exactly one of these; the others link to it.
 - `./gradlew test` / `./gradlew :vok-framework:test` / `./gradlew :vok-rest:test --tests '*PersonRestTest*'` — every test, one module, one class.
 - `./gradlew vok-example-crud:run` — the demo app on http://localhost:8080.
 - `./gradlew clean build -Pvaadin.productionMode` — production Vaadin build (npm bundling, prod frontend).
+- `./gradlew stage` — what v-herd.app's buildpack runs: a production install of the demo, which the root `Procfile` starts; see `R_v_herd`.
 - `./design/verify_design_tripwires.sh` — the doc-layer checks; wired into `./gradlew check` (skipped on Windows) and run as its own CI job.
 
 ## Skills this project follows
