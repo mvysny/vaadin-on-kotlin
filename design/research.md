@@ -1,4 +1,4 @@
-# Research — the VoK dependency stack: Vaadin 25.3, ktorm-vaadin, Javalin, Jetty 12, Karibu-Testing, H2
+# Research — the VoK dependency stack: Vaadin 25.4, ktorm-vaadin, Javalin, Jetty 12, Karibu-Testing, H2
 
 What the things we don't own actually do. About *them*, never us: a sentence starting "we chose" is
 a `D_`. `## R_<slug> — <title>`, one claim per bullet, one provenance marker per claim — **[docs]**,
@@ -22,6 +22,7 @@ version it was seen on. Cite by slug, `R_<slug>`, never by position;
 - **Jetty 12 ships parallel `ee10` and `ee11` namespaces** over one core, and the namespace must match across every Jetty artifact: `jetty-ee10-webapp` goes with `jetty-ee10-websocket-jakarta-server`, never with an `ee11` sibling. `ee10` is Jakarta EE 10 / Servlet 6.0. **[docs]**
 - Vaadin 25.1.5 runs under Jetty's `ee10` environment. Vaadin's docs state no minimum Servlet version, so this is observation rather than a documented guarantee. **[unverified]**
 - **ktorm-vaadin 0.2 is the newest release**, and brings ktorm-core, ktorm-support-postgresql and Hibernate-Validator transitively. **[verified 2026-11-18, Maven Central]**
+- **Flyway 13.15.0 is verified only up to H2 2.5.252**; on 2.6.260 it logs a WARN at startup and migrates normally. **[verified 2026-12-29, flyway-core 13.15.0 + H2 2.6.260]**
 - Bean Validation constrains a *getter*, so annotations sit on an interface's `@get:` accessors and Hibernate-Validator reads them there — which is why a ktorm entity, being an interface, validates at all. **[docs]**
 
 ## R_ktorm_vaadin — What ktorm-vaadin adds on top of ktorm
